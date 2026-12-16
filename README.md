@@ -1,83 +1,76 @@
 # Calculadora de Economia de Combustível
 
-Este projeto consiste em uma **calculadora desenvolvida em Python** que auxilia o motorista a verificar se **compensa ou não** se deslocar até um posto de combustível com preço mais baixo, considerando:
+Programa em **Python**, executado no terminal, que ajuda o motorista a decidir se **compensa ir até um posto mais barato**, comparando o custo do deslocamento (ida e volta) com a economia no preço do combustível.
 
-Consumo do veículo
+## O problema
 
-Preço da gasolina em diferentes postos
+Um posto mais distante pode ter a gasolina mais barata, mas o trajeto também gasta combustível. O programa responde:
 
-Distância até o posto mais barato
-
-Valor que se pretende abastecer
-
-O programa informa:
-
-O **valor mínimo** e a **litragem mínima** necessários para que o deslocamento compense
-
-Se um valor específico de abastecimento **gera economia ou prejuízo**
-
-Quanto o usuário **economizará em reais**
-
----
+- Qual é o **valor mínimo** (em reais) e a **litragem mínima** para a ida compensar?
+- Se eu pretendo abastecer um valor específico, vou **economizar ou ter prejuízo**? E quanto?
 
 ## Funcionalidades
 
-Limpeza automática da tela no terminal (**Windows, Linux e macOS**).
+- Menu interativo no terminal com dois tipos de cálculo.
+- **Valor e litragem mínimos** para compensar o deslocamento.
+- Verificação se **um valor específico de abastecimento** gera economia, com o valor economizado em reais.
+- Dois cenários: o combustível que já está no tanque **é** ou **não é** do posto mais barato.
+- Aceita números com **vírgula ou ponto** (`6,50` ou `6.50`).
+- Avisa quando consumo ou distância são inválidos (zero ou negativos) e quando o posto "mais barato" não é realmente mais barato.
+- Limpa a tela no **Windows, Linux e macOS**.
 
-Cálculo do **valor mínimo necessário para compensar a ida ao posto mais barato**.
+## Como funciona o cálculo
 
-Verificação se **um valor específico de abastecimento compensa financeiramente**.
+1. Calcula a diferença de preço por litro entre os dois postos.
+2. Calcula o custo por quilômetro rodado em cada posto (`preço ÷ consumo`).
+3. Calcula o custo do deslocamento até o posto barato, considerando ida e volta.
+4. Divide o custo do deslocamento pela economia por litro para achar a **litragem mínima** e, multiplicando pelo preço do posto barato, o **valor mínimo**.
+5. Compara esse mínimo com o valor que o usuário pretende abastecer.
 
-Consideração de dois cenários:
+## Como executar
 
-Quando o combustível presente no tanque **não é** do posto mais barato
+Requer apenas Python 3, sem bibliotecas externas.
 
-Quando o combustível presente no tanque **já é** do posto mais barato
+```bash
+git clone https://github.com/miudo-rsn/calculadora-economia-combustivel.git
+cd calculadora-economia-combustivel
+python economia_de_combustivel.py
+```
 
-Aceitação de valores informados com **vírgula ou ponto**.
+## Exemplos
 
-Validação básica de entradas inválidas.
+**Opção 1: valor mínimo para compensar**
+Consumo de 10 km/l, gasolina a R$ 6,50 no posto caro, R$ 6,00 no posto barato, a 5 km de distância:
 
-Menu interativo no terminal para seleção do tipo de cálculo.
+```
+=====[Se a gasolina do tanque NÃO for do posto barato]=====
+Você precisa colocar no mínimo R$75.00 (12.50 litros)
 
----
+=====[Se a gasolina do tanque JÁ for do posto barato]=====
+Você precisa colocar no mínimo R$72.00 (12.00 litros)
+```
 
-## Lógica utilizada
+**Opção 2: compensa abastecer um valor específico?**
+Mesmos dados, tanque que não é do posto barato, pretendendo abastecer R$ 150,00:
 
-O cálculo considera:
+```
+Você fará economia.
+Economia: R$6.25
+```
 
-Diferença de preço entre os postos
+## Estrutura
 
-Custo por quilômetro rodado
+```
+├── economia_de_combustivel.py   # código do programa
+└── README.md
+```
 
-Custo total da locomoção até o posto mais barato (ida e volta)
+## Possíveis melhorias
 
-Economia obtida por litro abastecido no posto mais barato
+- Tratar entradas que não sejam números (letras, campos vazios) sem encerrar o programa.
+- Aceitar outros combustíveis, como etanol.
+- Criar uma interface gráfica ou web.
 
-Com base nesses fatores, o programa compara o **custo do deslocamento** com a **economia obtida no combustível**, indicando se **o abastecimento no posto mais barato compensa ou não**.
+## Tecnologias
 
----
-
-## Exemplo de uso
-
-O usuário informa:
-
-Consumo do veículo (km/l)
-
-Preço do combustível no posto mais caro
-
-Preço no posto mais barato
-
-Distância até o posto mais barato
-
-Valor que pretende abastecer (opcional)
-
-O programa retorna:
-
-Se compensa ou não realizar o deslocamento
-
-O valor mínimo necessário para compensar
-
-A litragem mínima necessária
-
-O valor estimado de economia (quando aplicável)
+- Python 3
